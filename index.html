@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casework — Regression test builder</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap line"><a class="brand" href="./"><svg width="35" height="36" viewBox="0 0 36 36" fill="none" stroke="#e75422" stroke-width="4"><path d="m2 11 16-8 16 8-16 8zM2 18l16 8 16-8M2 25l16 8 16-8"/></svg>Casework</a>
+<nav><button id="help">How it works</button><a href="https://github.com/ethansinclair1/casework" target="_blank" rel="noreferrer">GitHub ↗</a></nav></div></header>
+<main class="wrap">
+<div class="line intro"><div><h1>Build a test suite<span>.</span></h1><p>Generate repeatable tests from source code or check an HTTP response.</p></div><button id="reset">↺ Load example</button></div>
+<div id="kinds"></div><p id="explain"></p>
+<div id="network" hidden class="layout"><section>
+<h2><i>01</i> HTTP settings</h2>
+<label>Test environment<select id="netmode"><option value="mock">Local mock server</option><option value="endpoint">My HTTPS endpoint</option></select></label>
+<div id="mock"><p>Choose the responses to simulate on your machine. A negative test passes when the runner detects the intended error.</p><div id="scenarios"></div></div>
+<div id="endpointForm" hidden>
+<p>Use an API you own or have permission to test. No credentials, query strings or redirects.</p>
+<label>HTTPS endpoint<input type="url" id="endpoint" placeholder="https://example.org/status"></label>
+<div class="grid"><label>Method<select id="method"><option>GET</option><option>HEAD</option></select></label><label>Expected status<input type="number" id="status" value="200"></label><label>Timeout (ms)<input type="number" id="timeout" value="5000"></label><label>Budget (ms)<input type="number" id="latency" value="1000"></label></div>
+<div id="fields"><label class="check"><input id="json" type="checkbox" checked> Require JSON response</label><label>Required top-level fields<input id="keys" placeholder="id, name, status"></label></div></div></section>
+<section><div class="line"><h2><i>02</i> Run checks</h2><small id="netcount"></small></div><div id="report" role="status"></div><div id="neterror" role="alert"></div><button id="run" class="black" hidden>Run once</button><button id="netdownload">Download network ZIP ↓</button><p>Extract the ZIP and run <code>node casework/network.mjs</code> with Node 20+. The runner saves the results in <code>network-report.json</code>.</p></section></div>
+<div id="builder"><section class="source">
+<form id="repo"><label for="url">GitHub repository</label><div class="bar"><div class="url"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 8v8m12-8q0 6-6 6t-6 3"/></svg><input id="url" type="url" required placeholder="https://github.com/owner/repository" autocomplete="off"></div><button class="black" id="load">Load repo →</button><span>or</span><button type="button" id="choose">↑ Open file</button></div></form>
+<input type="file" id="file" hidden accept=".py,.js,.mjs">
+<div class="line status"><small id="origin">Preparing example…</small><small>Python · JavaScript ES modules</small></div>
+<div id="error" role="alert"></div>
+</section>
+<div class="layout">
+<div class="left">
+<section><h2><i>01</i> Choose a target</h2><div class="grid"><label>Source file<select id="path"></select></label><label>Function<select id="fn"></select></label></div><div id="signature"></div></section>
+<section><h2><i>02</i> Configure cases</h2>
+<div id="extra"></div><div id="number"><div class="line"><label for="count">Number of cases</label><input id="count" type="number" min="1" max="1000" value="250"></div>
+<input aria-label="Case count slider" type="range" id="range" min="1" max="1000" value="250"><div class="line"><small>1 case</small><small>1,000 cases</small></div>
+</div><div class="grid" id="strategy"><label>Strategy<select id="mode"><option value="mixed">Boundary + random</option><option value="random">Random only</option></select></label><label>Random seed<input id="seed" type="number" min="0" max="4294967295" value="42"></label></div>
+<div id="args"></div>
+<label class="check"><input type="checkbox" id="pure" checked> Flag changes to input arguments</label>
+<details id="expected"><summary>Expected results <small>Optional</small></summary><p>Provide a JSON array of examples using the active arguments in order. Each one counts towards the total.</p><textarea id="examples" spellcheck="false" placeholder='[{"args":[2,3],"expected":5}]'></textarea></details>
+</section></div>
+<div class="right">
+<div class="editor">
+<div class="line title"><strong><span>❯_</span> Suite preview</strong><small id="lang"></small></div>
+<div id="tabs"><button data-tab="cases" class="active">Cases</button><button data-tab="runner">Runner</button><button data-tab="patch">Fix review</button><button id="copy">Copy</button></div>
+<div id="preview" tabindex="0"></div>
+<div class="line bottom"><span id="stats"></span><span id="size"></span></div>
+</div>
+<section class="download"><div class="line"><h2><i>03</i> Export suite</h2><select id="format" aria-label="Download format"><option>ZIP</option><option>JSON</option><option>CSV</option></select></div><p id="contents"></p>
+<button id="download" disabled><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Download suite</span></button>
+<small id="hint">Tests run on your computer. No code executes here.</small></section>
+</div></div>
+</div><footer class="line"><small>Casework / Regression testing</small><small>No sign-in · No analytics · Local generation</small></footer>
+</main>
+<dialog><button id="close" aria-label="Close">×</button><div id="manual"></div></dialog>
+</body></html>
