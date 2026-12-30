@@ -1,0 +1,6 @@
+__pycache__/
+network-report.json
+failures.json
+timings.json
+baseline.json
+*.zip
